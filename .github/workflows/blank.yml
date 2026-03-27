@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FastLoanGov</title>
+
+<style>
+body { font-family: Arial; text-align:center; margin:0; }
+.container { padding:30px; }
+input { padding:10px; margin:8px; width:250px; }
+button { padding:10px 20px; background:green; color:white; border:none; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>FastLoanGov</h1>
+<p>Apply for Instant Loan</p>
+
+<input id="phone" placeholder="Phone Number"><br>
+<button onclick="sendOTP()">Send OTP</button>
+
+<div id="otpBox" style="display:none;">
+<input id="otp" placeholder="Enter OTP"><br>
+<button onclick="verify()">Verify</button>
+</div>
+
+<div id="loanBox" style="display:none;">
+<input placeholder="Full Name"><br>
+<input placeholder="Loan Amount"><br>
+<button onclick="apply()">Apply Now</button>
+</div>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+function sendOTP(){
+  alert("OTP: 1234");
+  document.getElementById("otpBox").style.display="block";
+}
+
+function verify(){
+  if(document.getElementById("otp").value=="1234"){
+    document.getElementById("loanBox").style.display="block";
+  } else alert("Wrong OTP");
+}
+
+function apply(){
+  document.getElementById("result").innerText="Application Submitted ✅";
+}
+</script>
+
+</body>
+</html>
